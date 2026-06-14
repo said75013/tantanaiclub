@@ -1,0 +1,13 @@
+<section class="py-16 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      @for (stat of stats; track stat.label) {
+        <div class="text-center p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/8 hover:border-orange-500/20 transition-all duration-300">
+          <div class="text-4xl mb-2">{{ stat.icon }}</div>
+          <div class="stat-number">{{ stat.value }}</div>
+          <div class="text-gray-400 text-sm mt-1">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern">
+  <!-- Background orbs -->
+  <div class="orb w-[600px] h-[600px] bg-orange-500 -top-40 -right-40"></div>
+  <div class="orb w-[400px] h-[400px] bg-amber-600 -bottom-20 -left-20"></div>
+  <div class="orb w-[300px] h-[300px] bg-orange-700 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- Animated ring -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full border border-orange-500/10 animate-spin-slow pointer-events-none"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border border-orange-500/5 animate-spin-slow pointer-events-none" style="animation-direction:reverse;animation-duration:30s"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20">
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium mb-8">
+      <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+      Sud du Maroc · Tan-Tan · تانتان
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-6" style="font-family:'Plus Jakarta Sans',Inter,sans-serif">
+      <span class="text-white">Le Club</span>
+      <br>
+      <span style="background:linear-gradient(to right,#fb923c,#d4a96a,#fdba74);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+        Intelligence Artificielle
+      </span>
+      <br>
+      <span class="text-white">du Sud Marocain</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+      Former les jeunes talents de Tan-Tan en IA, Machine Learning et technologies du futur.
+      Ensemble, construisons l'avenir numérique du Sahara.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+      <button (click)="join()" class="px-8 py-4 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold rounded-xl hover:from-orange-400 hover:to-orange-500 transition-all duration-300 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-1 text-base cursor-pointer">
+        🚀 Rejoindre le club
+      </button>
+      <button (click)="explore()" class="px-8 py-4 border border-white/20 text-white font-bold rounded-xl hover:bg-white/10 hover:border-white/40 transition-all duration-300 text-base cursor-pointer">
+        Découvrir les formations
+      </button>
+    </div>
+
+    <!-- Tech badges -->
+    <div class="flex flex-wrap justify-center gap-3">
+      @for (tech of techs; track tech.name) {
+        <div class="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300">
+          <span>{{ tech.icon }}</span>
+          <span>{{ tech.name }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500">
+      <span class="text-xs">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-gray-500 to-transparent animate-float"></div>
+    </div>
+  </div>
+</section>

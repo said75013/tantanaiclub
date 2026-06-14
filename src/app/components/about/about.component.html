@@ -1,0 +1,64 @@
+<section id="about" class="py-24 relative overflow-hidden">
+  <div class="orb w-96 h-96 bg-orange-600 top-0 right-0 opacity-10"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <span class="inline-block px-4 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium mb-4">
+        Qui sommes-nous ?
+      </span>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" style="font-family:'Plus Jakarta Sans',Inter,sans-serif">
+        À propos du <span style="background:linear-gradient(to right,#fb923c,#d4a96a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">club</span>
+      </h2>
+      <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+        Une communauté de passionnés d'IA qui valorise la culture amazighe et construit l'avenir numérique du sud du Maroc.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Story -->
+      <div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+              <span class="text-xl">🌅</span>
+            </div>
+            <h3 class="text-white font-bold text-lg">Notre histoire</h3>
+          </div>
+          <p class="text-gray-400 leading-relaxed">
+            Fondé à Tan-Tan, au cœur du Sahara marocain, le Tan Tan AI Club est né de la volonté de jeunes passionnés de technologie de rendre l'intelligence artificielle accessible à tous. Nous croyons que le talent n'a pas de géographie.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+              <span class="text-xl">🏛️</span>
+            </div>
+            <h3 class="text-white font-bold text-lg">Culture & Innovation</h3>
+          </div>
+          <p class="text-gray-400 leading-relaxed">
+            Nous développons des projets IA qui valorisent la culture amazighe : traduction tachelhit, préservation du patrimoine linguistique, et applications adaptées aux besoins locaux de Tan-Tan et de la région du Souss.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Values -->
+      <div class="grid grid-cols-1 gap-4">
+        @for (value of values; track value.title) {
+          <div class="flex items-start gap-4 p-5 bg-white/5 border border-white/10 rounded-xl hover:bg-white/8 hover:border-orange-500/20 transition-all duration-300">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" [style]="'background:' + value.bg">
+              <span class="text-2xl">{{ value.icon }}</span>
+            </div>
+            <div>
+              <h4 class="text-white font-semibold mb-1">{{ value.title }}</h4>
+              <p class="text-gray-400 text-sm leading-relaxed">{{ value.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

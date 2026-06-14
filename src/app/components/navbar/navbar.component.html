@@ -1,0 +1,64 @@
+<nav [class]="'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ' + (scrolled() ? 'bg-[#0a0a0f]/95 backdrop-blur-xl border-b border-white/5 shadow-xl shadow-black/20' : 'bg-transparent')">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" (click)="scrollTo('#hero')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center shadow-lg shadow-orange-500/30">
+          <span class="text-white font-bold text-sm">AI</span>
+        </div>
+        <div>
+          <span class="text-white font-bold text-base leading-none">Tan Tan</span>
+          <span class="block text-orange-400 text-xs font-medium leading-none">AI Club</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6">
+        @for (link of navLinks; track link.label) {
+          <button (click)="scrollTo(link.href)"
+            class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium">
+            {{ link.label }}
+          </button>
+        }
+      </div>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-3">
+        <button (click)="scrollTo('#contact')"
+          class="hidden md:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-xl hover:from-orange-400 hover:to-orange-500 transition-all duration-300 shadow-lg shadow-orange-500/25 text-sm cursor-pointer">
+          Rejoindre le club
+        </button>
+        <button (click)="toggleMenu()" class="md:hidden p-2 text-gray-300 hover:text-white">
+          @if (menuOpen()) {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          } @else {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (menuOpen()) {
+    <div class="md:hidden bg-[#12121a]/98 backdrop-blur-xl border-t border-white/5">
+      <div class="px-4 py-4 flex flex-col gap-1">
+        @for (link of navLinks; track link.label) {
+          <button (click)="scrollTo(link.href)"
+            class="text-left px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all text-sm font-medium">
+            {{ link.label }}
+          </button>
+        }
+        <button (click)="scrollTo('#contact')"
+          class="mt-2 px-4 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-xl text-sm text-center cursor-pointer">
+          Rejoindre le club
+        </button>
+      </div>
+    </div>
+  }
+</nav>
