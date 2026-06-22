@@ -1,0 +1,8 @@
+{
+  "/backend": {
+    "target": "https://tantanaiclub.ma",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "info"
+  }
+}

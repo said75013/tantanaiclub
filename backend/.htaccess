@@ -1,0 +1,12 @@
+Options -Indexes
+Options -FollowSymLinks
+
+# Protéger les fichiers de config
+<Files "database.php">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files "cors.php">
+    Order allow,deny
+    Deny from all
+</Files>

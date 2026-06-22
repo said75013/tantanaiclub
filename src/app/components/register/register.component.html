@@ -1,0 +1,158 @@
+<section id="inscription" class="py-24 bg-slate-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14 animate-fade-in">
+      <span class="inline-block px-4 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-medium mb-4">
+        Rejoignez-nous
+      </span>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4" style="font-family:'Plus Jakarta Sans',Inter,sans-serif">
+        Devenez <span style="background:linear-gradient(to right,#1d4ed8,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">membre</span>
+      </h2>
+      <p class="text-slate-600 max-w-lg mx-auto">
+        Inscrivez-vous gratuitement et accédez aux formations, projets et événements du club.
+      </p>
+    </div>
+
+    @if (submitted) {
+      <!-- Succès -->
+      <div class="text-center py-16 bg-white border border-slate-200 rounded-3xl shadow-sm animate-fade-in">
+        <div class="text-6xl mb-5">🎉</div>
+        <h3 class="text-slate-900 font-bold text-2xl mb-3">Bienvenue dans le club !</h3>
+        <p class="text-slate-500 mb-8 max-w-sm mx-auto">{{ successMsg }}</p>
+        <div class="flex gap-3 justify-center">
+          <button (click)="reset()"
+            class="px-6 py-3 border-2 border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-100 transition-all cursor-pointer">
+            Nouvelle inscription
+          </button>
+          <a href="#contact"
+            class="px-6 py-3 bg-gradient-to-r from-blue-700 to-blue-800 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all cursor-pointer shadow-md">
+            Nous contacter
+          </a>
+        </div>
+      </div>
+    } @else {
+      <div class="bg-white border border-slate-200 rounded-3xl shadow-sm p-8 md:p-10 animate-fade-in-up delay-1">
+
+        @if (errorMsg) {
+          <div class="mb-6 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center gap-2">
+            ⚠️ {{ errorMsg }}
+          </div>
+        }
+
+        <form (ngSubmit)="submit()" #f="ngForm">
+
+          <!-- Infos personnelles -->
+          <h3 class="text-slate-800 font-bold text-lg mb-5 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-blue-700 text-white text-xs flex items-center justify-center font-bold">1</span>
+            Informations personnelles
+          </h3>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-slate-600 text-sm font-medium mb-1.5">Nom complet *</label>
+              <input [(ngModel)]="form.full_name" name="full_name" required minlength="3"
+                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                placeholder="Mohamed Amine Exemple">
+            </div>
+            <div>
+              <label class="block text-slate-600 text-sm font-medium mb-1.5">Email *</label>
+              <input [(ngModel)]="form.email" name="email" type="email" required
+                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                placeholder="email@exemple.com">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label class="block text-slate-600 text-sm font-medium mb-1.5">Mot de passe *</label>
+              <input [(ngModel)]="form.password" name="password" type="password" required minlength="8"
+                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                placeholder="Min. 8 caractères">
+            </div>
+            <div>
+              <label class="block text-slate-600 text-sm font-medium mb-1.5">Confirmer le mot de passe *</label>
+              <input [(ngModel)]="form.confirmPassword" name="confirmPassword" type="password" required
+                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                placeholder="Répéter le mot de passe">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-8">
+            <div>
+              <label class="block text-slate-600 text-sm font-medium mb-1.5">Téléphone (optionnel)</label>
+              <input [(ngModel)]="form.phone" name="phone"
+                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                placeholder="+212 6XX XXX XXX">
+            </div>
+            <div>
+              <label class="block text-slate-600 text-sm font-medium mb-1.5">Ville</label>
+              <input [(ngModel)]="form.city" name="city"
+                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                placeholder="Tan-Tan">
+            </div>
+          </div>
+
+          <!-- Niveau -->
+          <h3 class="text-slate-800 font-bold text-lg mb-5 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-blue-700 text-white text-xs flex items-center justify-center font-bold">2</span>
+            Votre niveau en programmation
+          </h3>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+            @for (lv of levels; track lv.value) {
+              <button type="button" (click)="form.level = lv.value"
+                [class]="'p-4 rounded-xl border-2 text-left transition-all duration-200 cursor-pointer ' +
+                  (form.level === lv.value
+                    ? 'border-blue-600 bg-blue-50 shadow-sm'
+                    : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40')">
+                <div [class]="'text-sm font-bold mb-1 ' + (form.level === lv.value ? 'text-blue-700' : 'text-slate-700')">
+                  {{ lv.label }}
+                </div>
+                <div class="text-slate-400 text-xs">{{ lv.desc }}</div>
+              </button>
+            }
+          </div>
+
+          <!-- Centres d'intérêt -->
+          <h3 class="text-slate-800 font-bold text-lg mb-5 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-blue-700 text-white text-xs flex items-center justify-center font-bold">3</span>
+            Centres d'intérêt (optionnel)
+          </h3>
+
+          <div class="flex flex-wrap gap-2 mb-10">
+            @for (interest of allInterests; track interest) {
+              <button type="button" (click)="toggleInterest(interest)"
+                [class]="'px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer ' +
+                  (isSelected(interest)
+                    ? 'bg-amber-50 border-amber-300 text-amber-700'
+                    : 'bg-white border-slate-200 text-slate-600 hover:border-amber-300 hover:text-amber-700')">
+                {{ interest }}
+              </button>
+            }
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" [disabled]="f.invalid || loading"
+            class="w-full py-4 bg-gradient-to-r from-blue-700 to-blue-800 text-white font-bold text-lg rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-md shadow-blue-700/25">
+            @if (loading) {
+              <span class="flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+                Inscription en cours...
+              </span>
+            } @else {
+              Rejoindre le Tan-Tan AI Club 🚀
+            }
+          </button>
+
+          <p class="text-center text-slate-400 text-xs mt-4">
+            Inscription 100% gratuite · Aucun engagement · Désabonnement possible à tout moment
+          </p>
+        </form>
+      </div>
+    }
+  </div>
+</section>

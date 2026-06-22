@@ -18,6 +18,7 @@ export class NavbarComponent {
     { label: 'Projets', href: '#projects' },
     { label: 'Événements', href: '#events' },
     { label: 'Blog', href: '#blog' },
+    { label: 'Inscription', href: '#inscription' },
     { label: 'Contact', href: '#contact' },
   ];
 

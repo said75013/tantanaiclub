@@ -1,45 +1,50 @@
-<section id="about" class="py-24 relative overflow-hidden">
-  <div class="orb w-96 h-96 bg-orange-600 top-0 right-0 opacity-10"></div>
-
+<section id="about" class="py-24 bg-slate-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- Section header -->
-    <div class="text-center mb-16">
-      <span class="inline-block px-4 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium mb-4">
+    <!-- Header -->
+    <div class="text-center mb-16 animate-fade-in">
+      <span class="inline-block px-4 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-medium mb-4">
         Qui sommes-nous ?
       </span>
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" style="font-family:'Plus Jakarta Sans',Inter,sans-serif">
-        À propos du <span style="background:linear-gradient(to right,#fb923c,#d4a96a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">club</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4" style="font-family:'Plus Jakarta Sans',Inter,sans-serif">
+        À propos du <span style="background:linear-gradient(to right,#1d4ed8,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">club</span>
       </h2>
-      <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+      <p class="text-slate-600 max-w-2xl mx-auto text-lg">
         Une communauté de passionnés d'IA qui valorise la culture amazighe et construit l'avenir numérique du sud du Maroc.
       </p>
     </div>
 
     <div class="grid lg:grid-cols-2 gap-16 items-center">
 
-      <!-- Left: Story -->
-      <div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
+      <!-- Left -->
+      <div class="animate-fade-in-up delay-1">
+        <!-- Logo mis en valeur -->
+        <div class="flex justify-center mb-8 p-8 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <img src="/logo.jpeg" alt="Tan-Tan AI Club"
+            class="h-52 w-auto rounded-xl shadow-lg shadow-blue-100"
+            style="background:white;padding:8px">
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 mb-5 shadow-sm hover:shadow-md transition-shadow duration-300">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
               <span class="text-xl">🌅</span>
             </div>
-            <h3 class="text-white font-bold text-lg">Notre histoire</h3>
+            <h3 class="text-slate-900 font-bold text-lg">Notre histoire</h3>
           </div>
-          <p class="text-gray-400 leading-relaxed">
-            Fondé à Tan-Tan, au cœur du Sahara marocain, le Tan Tan AI Club est né de la volonté de jeunes passionnés de technologie de rendre l'intelligence artificielle accessible à tous. Nous croyons que le talent n'a pas de géographie.
+          <p class="text-slate-600 leading-relaxed">
+            Fondé à Tan-Tan, au cœur du Sahara marocain, le Tan-Tan AI Club est né de la volonté de jeunes passionnés de technologie de rendre l'intelligence artificielle accessible à tous. Nous croyons que le talent n'a pas de géographie.
           </p>
         </div>
 
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow duration-300">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center">
               <span class="text-xl">🏛️</span>
             </div>
-            <h3 class="text-white font-bold text-lg">Culture & Innovation</h3>
+            <h3 class="text-slate-900 font-bold text-lg">Culture & Innovation</h3>
           </div>
-          <p class="text-gray-400 leading-relaxed">
+          <p class="text-slate-600 leading-relaxed">
             Nous développons des projets IA qui valorisent la culture amazighe : traduction tachelhit, préservation du patrimoine linguistique, et applications adaptées aux besoins locaux de Tan-Tan et de la région du Souss.
           </p>
         </div>
@@ -47,14 +52,15 @@
 
       <!-- Right: Values -->
       <div class="grid grid-cols-1 gap-4">
-        @for (value of values; track value.title) {
-          <div class="flex items-start gap-4 p-5 bg-white/5 border border-white/10 rounded-xl hover:bg-white/8 hover:border-orange-500/20 transition-all duration-300">
+        @for (value of values; track value.title; let i = $index) {
+          <div [class]="'animate-fade-in-up delay-' + (i + 1)"
+            class="flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-xl hover:shadow-md hover:border-amber-300/60 transition-all duration-300">
             <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" [style]="'background:' + value.bg">
               <span class="text-2xl">{{ value.icon }}</span>
             </div>
             <div>
-              <h4 class="text-white font-semibold mb-1">{{ value.title }}</h4>
-              <p class="text-gray-400 text-sm leading-relaxed">{{ value.desc }}</p>
+              <h4 class="text-slate-900 font-semibold mb-1">{{ value.title }}</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">{{ value.desc }}</p>
             </div>
           </div>
         }

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-contact',
@@ -9,9 +10,12 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './contact.component.css'
 })
 export class ContactComponent {
+  private api = inject(ApiService);
+
   form = { name: '', email: '', subject: '', message: '' };
   submitted = false;
   loading = false;
+  errorMsg = '';
 
   contactInfos = [
     { icon: '📍', label: 'Adresse', value: 'Tan-Tan, Guelmim-Oued Noun, Maroc' },
@@ -38,14 +42,22 @@ export class ContactComponent {
 
   submit() {
     this.loading = true;
-    setTimeout(() => {
-      this.loading = false;
-      this.submitted = true;
-    }, 1500);
+    this.errorMsg = '';
+    this.api.submitContact(this.form).subscribe({
+      next: () => {
+        this.loading = false;
+        this.submitted = true;
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMsg = err?.error?.error ?? 'Erreur lors de l\'envoi. Réessayez.';
+      },
+    });
   }
 
   reset() {
     this.submitted = false;
+    this.errorMsg = '';
     this.form = { name: '', email: '', subject: '', message: '' };
   }
 }

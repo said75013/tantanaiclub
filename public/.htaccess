@@ -1,0 +1,16 @@
+# SPA routing — Angular — OVH Web Perso
+Options -MultiViews
+
+RewriteEngine On
+RewriteBase /
+
+# Laisser passer les fichiers physiques (assets, index.html, etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Laisser passer les appels API backend
+RewriteRule ^backend/ - [L]
+
+# Tout le reste → index.html (Angular router gère)
+RewriteRule ^ index.html [L]

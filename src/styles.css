@@ -7,55 +7,70 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    background: #0a0a0f;
-    color: white;
+    background: #f8fafc;
+    color: #0f172a;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 }
 
+/* Scrollbar — or du logo */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0a0a0f; }
-::-webkit-scrollbar-thumb { background: #f97316; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #d97706; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
+/* Grille de fond subtile */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(249, 115, 22, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 138, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
+/* Stat number — dégradé bleu→or */
 .stat-number {
   font-size: 2.5rem;
   font-weight: 800;
   font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-  background: linear-gradient(to right, #fb923c, #d4a96a, #fdba74);
+  background: linear-gradient(to right, #1d4ed8, #d97706);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
+/* ─── Animations douces ─────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
 }
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
 }
 
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-spin-slow { animation: spin-slow 20s linear infinite; }
-.animate-gradient { animation: gradient-shift 8s ease infinite; background-size: 200% 200%; }
+.animate-fade-in-up  { animation: fadeInUp  0.55s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-fade-in     { animation: fadeIn    0.6s  cubic-bezier(0.4,0,0.2,1) both; }
+.animate-float       { animation: float     5s    ease-in-out infinite; }
+.animate-spin-slow   { animation: spin-slow 22s   linear infinite; }
+.animate-pulse-scale { animation: pulseScale 3s   ease-in-out infinite; }
+
+/* Délais pour animation en cascade */
+.delay-0   { animation-delay: 0s; }
+.delay-1   { animation-delay: 0.08s; }
+.delay-2   { animation-delay: 0.16s; }
+.delay-3   { animation-delay: 0.24s; }
+.delay-4   { animation-delay: 0.32s; }
+.delay-5   { animation-delay: 0.40s; }

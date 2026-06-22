@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 export class EventsComponent {
   events = [
     {
-      type: 'Hackathon', typeColor: 'text-orange-400 bg-orange-400/10 border-orange-400/20',
+      type: 'Hackathon', typeColor: 'text-amber-700 bg-amber-50 border-amber-200',
       icon: '⚡',
       title: 'Tan-Tan AI Hackathon 2025',
       date: '15 Juillet 2025',
@@ -20,7 +20,7 @@ export class EventsComponent {
       spots: 12,
     },
     {
-      type: 'Atelier', typeColor: 'text-blue-400 bg-blue-400/10 border-blue-400/20',
+      type: 'Atelier', typeColor: 'text-amber-700 bg-amber-50 border-amber-200',
       icon: '🧪',
       title: 'Workshop : Deep Learning avec PyTorch',
       date: '22 Juin 2025',
@@ -30,7 +30,7 @@ export class EventsComponent {
       spots: 5,
     },
     {
-      type: 'Webinaire', typeColor: 'text-green-400 bg-green-400/10 border-green-400/20',
+      type: 'Webinaire', typeColor: 'text-amber-700 bg-amber-50 border-amber-200',
       icon: '🎙️',
       title: 'L\'IA au service de l\'agriculture au Maroc',
       date: '28 Juin 2025',
@@ -40,7 +40,7 @@ export class EventsComponent {
       spots: 50,
     },
     {
-      type: 'Conférence', typeColor: 'text-purple-400 bg-purple-400/10 border-purple-400/20',
+      type: 'Conférence', typeColor: 'text-amber-700 bg-amber-50 border-amber-200',
       icon: '🏛️',
       title: 'IA & Culture Amazighe',
       date: '10 Août 2025',

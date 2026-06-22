@@ -7,6 +7,7 @@ import { FormationsComponent } from './components/formations/formations.componen
 import { ProjectsComponent } from './components/projects/projects.component';
 import { EventsComponent } from './components/events/events.component';
 import { BlogComponent } from './components/blog/blog.component';
+import { RegisterComponent } from './components/register/register.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
 
@@ -21,6 +22,7 @@ import { FooterComponent } from './components/footer/footer.component';
     ProjectsComponent,
     EventsComponent,
     BlogComponent,
+    RegisterComponent,
     ContactComponent,
     FooterComponent,
   ],
